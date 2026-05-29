@@ -1,0 +1,109 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여주청년 이혜원</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Pretendard',sans-serif;
+    background:#f5f5f7;
+}
+
+.bento-card{
+    background:white;
+    border-radius:2.5rem;
+    overflow:hidden;
+    width:100%;
+}
+
+.fixed-mega-box{
+    max-width:1152px;
+    aspect-ratio:1/1;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body class="p-4 md:p-10 flex flex-col items-center">
+
+<div class="w-full max-w-[1152px]">
+
+    <div
+        class="bento-card fixed-mega-box relative bg-black shadow-2xl"
+        onclick="toggleSound()"
+    >
+
+        <video
+            id="topVideo"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            class="absolute inset-0 w-full h-full object-cover"
+        >
+            <source src="main-bg1.mp4" type="video/mp4">
+        </video>
+
+        <div
+            id="muteBtn"
+            class="absolute top-6 right-6 z-30 bg-white/90 text-black px-5 py-3 rounded-full font-bold shadow-xl"
+        >
+            🔇 소리 켜기
+        </div>
+
+        <div
+            id="clickGuide"
+            class="absolute inset-0 flex items-center justify-center z-20"
+        >
+            <div class="bg-black/50 text-white px-6 py-4 rounded-2xl text-center font-bold">
+                클릭하면 소리가 나옵니다
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const video = document.getElementById('topVideo');
+const muteBtn = document.getElementById('muteBtn');
+const clickGuide = document.getElementById('clickGuide');
+
+window.addEventListener('load', () => {
+    video.play().catch(() => {});
+});
+
+function toggleSound(){
+
+    if(video.muted){
+
+        video.muted = false;
+        video.volume = 1.0;
+
+        video.play();
+
+        muteBtn.innerHTML = "🔊 소리 끄기";
+        clickGuide.style.display = "none";
+
+    }else{
+
+        video.muted = true;
+
+        muteBtn.innerHTML = "🔇 소리 켜기";
+    }
+}
+
+</script>
+
+</body>
+</html>
+```
